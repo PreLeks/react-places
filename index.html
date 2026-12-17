@@ -6,70 +6,81 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Александр Никитенко">
     <link rel="stylesheet" href="./pages/index.css">
-    <title>Места России</title>
+    <title>Места</title>
 </head>
 
 <body class="page">
     <div class="page__container">
         <header class="header">
-            <img class="header__logo" src="./images/logo.svg" alt="Места России" />
+            <img class="header__logo" src="./images/logo.svg" alt="Места" />
         </header>
-        <div class="line"></div>
         <main>
             <section class="profile">
-                <img class="profile__avatar" src="./images/avatar.png" alt="Жак-Ив Кусто" />
+                <img class="profile__avatar" src="./images/avatar.png" alt="Робот Бендер" />
                 <div class="profile__info">
-                    <h1 class="profile__name">Жак-Ив Кусто</h1>
-                    <div class="profile__editBtn"><img class="profile__pencil" src="./images/pencil.png"
-                            alt="Кнопка редактированя" />
-                    </div>
-                    <p class="profile__job">Исследователь океана</p>
+                    <h1 class="profile__name">Бендер Родригес</h1>
+                    <button type="button" class="profile__editBtn profile__editBtn_popup"><img class="profile__pencil"
+                            src="./images/pencil.png" alt="Кнопка редактирования" />
+                    </button>
+                    <p class="profile__job">Сгибальщик</p>
                 </div>
-                <div class="profile__addBtn"><img class="profile__plus" src="./images/plus.png"
+                <button type="button" class="profile__addBtn"><img class="profile__plus" src="./images/plus.png"
                         alt="Кнопка добавления" />
-                </div>
+                </button>
             </section>
             <section class="elements">
                 <div class="elements__element">
-                    <img class="elements__image" src="./images/ленские столбы.png" alt="Ленские столбы" />
+                    <img class="elements__image" src="./images/lenskie_stolby.png" alt="Ленские столбы" />
                     <div class="elements__rating">
-                        <p class="elements__name">Якутия</p>
-                        <img class="elements__heart" src="./images/heart.svg" alt="" />
+                        <h2 class="elements__name">Якутия</h2>
+                        <button type="button" class="elements__heart">
+                            <img src="./images/heart.svg" alt="Лайк" />
+                        </button>
                     </div>
                 </div>
                 <div class="elements__element">
-                    <img class="elements__image" src="./images/столбы выветривания.png" alt="Столбы выветривания" />
+                    <img class="elements__image" src="./images/stolby_vyvetrivaniya.png" alt="Столбы выветривания" />
                     <div class="elements__rating">
-                        <p class="elements__name">Республика Коми</p>
-                        <img class="elements__heart" src="./images/heart.svg" alt="" />
+                        <h2 class="elements__name">Республика Коми</h2>
+                        <button type="button" class="elements__heart">
+                            <img src="./images/heart.svg" alt="Лайк" />
+                        </button>
                     </div>
                 </div>
                 <div class="elements__element">
-                    <img class="elements__image" src="./images/куршская коса.png" alt="Куршская коса" />
+                    <img class="elements__image" src="./images/kurshskaya_kosa.png" alt="Куршская коса" />
                     <div class="elements__rating">
-                        <p class="elements__name">Калининградская область</p>
-                        <img class="elements__heart" src="./images/heart.svg" alt="" />
+                        <h2 class="elements__name">Калининградская область</h2>
+                        <button type="button" class="elements__heart">
+                            <img src="./images/heart.svg" alt="Лайк" />
+                        </button>
                     </div>
                 </div>
                 <div class="elements__element">
-                    <img class="elements__image" src="./images/озеро байкал.png" alt="Озеро Байкал" />
+                    <img class="elements__image" src="./images/ozero_baykal.png" alt="Озеро Байкал" />
                     <div class="elements__rating">
-                        <p class="elements__name">Восточная Сибирь</p>
-                        <img class="elements__heart" src="./images/heart.svg" alt="" />
+                        <h2 class="elements__name">Восточная Сибирь</h2>
+                        <button type="button" class="elements__heart">
+                            <img src="./images/heart.svg" alt="Лайк" />
+                        </button>
                     </div>
                 </div>
                 <div class="elements__element">
-                    <img class="elements__image" src="./images/агурские водопады.png" alt="Агурские водопады" />
+                    <img class="elements__image" src="./images/agurskie_vodopady.png" alt="Агурские водопады" />
                     <div class="elements__rating">
-                        <p class="elements__name">Сочи, Краснодарский край</p>
-                        <img class="elements__heart" src="./images/heart.svg" alt="" />
+                        <h2 class="elements__name">Сочи, Краснодарский край</h2>
+                        <button type="button" class="elements__heart">
+                            <img src="./images/heart.svg" alt="Лайк" />
+                        </button>
                     </div>
                 </div>
                 <div class="elements__element">
-                    <img class="elements__image" src="./images/горы шиханы.png" alt="Горы Шиханы" />
+                    <img class="elements__image" src="./images/gory_shihany.png" alt="Горы Шиханы" />
                     <div class="elements__rating">
-                        <p class="elements__name">Республика Башкортостан</p>
-                        <img class="elements__heart" src="./images/heart.svg" alt="" />
+                        <h2 class="elements__name">Республика Башкортостан</h2>
+                        <button type="button" class="elements__heart">
+                            <img src="./images/heart.svg" alt="Лайк" />
+                        </button>
                     </div>
                 </div>
             </section>
@@ -78,6 +89,23 @@
             <p class="footer__text">© 2027 Mesto Russia</p>
         </footer>
     </div>
+    <div class="popup">
+        <form class="popup__container" name="editform" method="get">
+            <button type="button" class="popup__close"><img class="popup__cross" src="./images/cross.png"
+                    alt="Кнопка закрытия" />
+            </button>
+            <h3 class="popup__title">Редактировать профиль</h3>
+            <label class="popup__field">
+                <input type="text" class="popup__input popup__input_username" name="username" placeholder="Имя">
+            </label>
+            <label class="popup__field">
+                <input type="text" class="popup__input popup__input_userjob" name="userjob"
+                    placeholder="Работа или хобби">
+            </label>
+            <button type="submit" class="popup__saveBtn">Сохранить</button>
+        </form>
+    </div>
+    <script src="./scripts/index.js"></script>
 </body>
 
 </html>
