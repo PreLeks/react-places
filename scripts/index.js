@@ -1,3 +1,7 @@
+import {initialCards, validationConfig} from './constants.js'
+import FormValidator from './FormValidator.js'
+import Card from './Card.js'
+
 const profileOpenButton = document.querySelector('.profile__editBtn_popup')
 const cardOpenButton = document.querySelector('.profile__addBtn_popup')
 
@@ -24,9 +28,8 @@ const nameInputCard = formCard.querySelector('.popup__input_titlecard')
 const linkInputCard = formCard.querySelector('.popup__input_urlcard')
 
 const cardsContainer = document.querySelector('.elements')
-const cardTemplate = document.querySelector('.template').content.querySelector('.elements__element')
 
-const popupButton = formCard.querySelector('.popup__button')
+const formValidators = {}
 
 function closePopupEscape(e) {
     if (e.key === 'Escape') {
@@ -56,6 +59,7 @@ function closePopup(namePopup) {
 function openProfileInfo() {
     nameInputProfile.value = username.textContent
     jobInputProfile.value = userjob.textContent
+    formValidators[formProfile.name].hideInputErrors()
     openPopup(popupProfile)
 }
 
@@ -66,23 +70,11 @@ function formProfileHandler(e) {
     closePopup(popupProfile)
 }
 
-initialCards.reverse().forEach(initialCard => {
-    renderCard(initialCard)
-})
-
-function openPopupPic({ link, name }) {
+function openPopupPic({link, name}) {
     popupPicImg.src = link
     popupPicImg.alt = name
     popupPicTitle.textContent = name
     openPopup(popupPic)
-}
-
-function delBtnHandler(e) {
-    e.target.closest('.elements__element').remove()
-}
-
-function likeBtnHandler(e) {
-    e.target.classList.toggle('elements__heart_active')
 }
 
 function formCardHandler(e) {
@@ -92,36 +84,40 @@ function formCardHandler(e) {
         name: nameInputCard.value
     })
     formCard.reset()
-    popupButton.disabled = true
-    popupButton.classList.add('popup__button_disabled')
+    formValidators[formCard.name].toggleButtonState()
     closePopup(popupCard)
 }
 
-function createCard({ link, name }) {
-    const initialCardsElement = cardTemplate.cloneNode(true)
+initialCards.reverse().forEach(initialCard => {
+    renderCard(initialCard)
+})
 
-    const cardImage = initialCardsElement.querySelector('.elements__image')
-    const cardName = initialCardsElement.querySelector('.elements__name')
-    cardImage.src = link
-    cardImage.alt = name
-    cardName.textContent = name
-    cardImage.addEventListener('click', () => openPopupPic({ link, name }))
-    const cardDeleteButton = initialCardsElement.querySelector('.elements__trash')
-    const cardLikeButton = initialCardsElement.querySelector('.elements__heart')
-    cardDeleteButton.addEventListener('click', delBtnHandler)
-    cardLikeButton.addEventListener('click', likeBtnHandler)
-
-    return initialCardsElement
+function createCard({link, name}) {
+    const card = new Card({link, name}, openPopupPic, '.template')
+    return card.getCard()
 }
 
 function renderCard(card) {
     cardsContainer.prepend(createCard(card))
 }
 
+Array.from(document.forms).forEach((formElement) => {
+    formValidators[formElement.name] = new FormValidator(validationConfig, formElement)
+    formValidators[formElement.name].enableValidation()
+})
+
 profileOpenButton.addEventListener('click', openProfileInfo)
-cardOpenButton.addEventListener('click', () => { openPopup(popupCard) })
-profileCloseButton.addEventListener('click', () => { closePopup(popupProfile) })
-cardCloseButton.addEventListener('click', () => { closePopup(popupCard) })
-picCloseButton.addEventListener('click', () => { closePopup(popupPic) })
+cardOpenButton.addEventListener('click', () => {
+    openPopup(popupCard)
+})
+profileCloseButton.addEventListener('click', () => {
+    closePopup(popupProfile)
+})
+cardCloseButton.addEventListener('click', () => {
+    closePopup(popupCard)
+})
+picCloseButton.addEventListener('click', () => {
+    closePopup(popupPic)
+})
 formProfile.addEventListener('submit', formProfileHandler)
 formCard.addEventListener('submit', formCardHandler)
