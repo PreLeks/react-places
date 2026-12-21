@@ -39,8 +39,13 @@ class FormValidator {
         })
     }
 
+    resetValidation() {
+        this.hideInputErrors()
+        this.toggleButtonState()
+    }
+
     toggleButtonState() {
-        if (this._hasInvalidInput(this._inputList)) {
+        if (this._hasInvalidInput()) {
             this._popupButton.classList.add(this._inActiveButtonClass)
             this._popupButton.disabled = true
         } else {

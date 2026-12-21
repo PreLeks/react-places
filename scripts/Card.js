@@ -8,8 +8,8 @@ class Card {
 
     _getTemplate() {
         const cardTemplate = document.querySelector(this._templateSelector).content.querySelector('.elements__element')
-        const initialCardsElement = cardTemplate.cloneNode(true)
-        this._element = initialCardsElement
+        this._element = cardTemplate.cloneNode(true)
+        return this._element
     }
 
     _generateCard() {

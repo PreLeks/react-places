@@ -32,10 +32,9 @@ const cardsContainer = document.querySelector('.elements')
 const formValidators = {}
 
 function closePopupEscape(e) {
-    if (e.key === 'Escape') {
-        const popupOpened = document.querySelector('.popup_opened')
-        closePopup(popupOpened)
-    }
+    if (e.key !== 'Escape') return
+    const popupOpened = document.querySelector('.popup_opened')
+    if (popupOpened) closePopup(popupOpened)
 }
 
 function closePopupOverlay(e) {
@@ -54,12 +53,16 @@ function closePopup(namePopup) {
     namePopup.classList.remove('popup_opened')
     document.removeEventListener('keydown', closePopupEscape)
     namePopup.removeEventListener('mousedown', closePopupOverlay)
+    if (namePopup === popupPic) {
+        popupPicImg.src = ''
+        popupPicImg.alt = ''
+    }
 }
 
 function openProfileInfo() {
     nameInputProfile.value = username.textContent
     jobInputProfile.value = userjob.textContent
-    formValidators[formProfile.name].hideInputErrors()
+    formValidators[formProfile.name].resetValidation()
     openPopup(popupProfile)
 }
 
@@ -84,12 +87,15 @@ function formCardHandler(e) {
         name: nameInputCard.value
     })
     formCard.reset()
-    formValidators[formCard.name].toggleButtonState()
+    formValidators[formCard.name].resetValidation()
     closePopup(popupCard)
 }
 
-initialCards.reverse().forEach(initialCard => {
-    renderCard(initialCard)
+initialCards.forEach(renderCard)
+
+Array.from(document.forms).forEach((formElement) => {
+    formValidators[formElement.name] = new FormValidator(validationConfig, formElement)
+    formValidators[formElement.name].enableValidation()
 })
 
 function createCard({link, name}) {
@@ -97,17 +103,13 @@ function createCard({link, name}) {
     return card.getCard()
 }
 
-function renderCard(card) {
-    cardsContainer.prepend(createCard(card))
+function renderCard(cardData) {
+    cardsContainer.prepend(createCard(cardData))
 }
-
-Array.from(document.forms).forEach((formElement) => {
-    formValidators[formElement.name] = new FormValidator(validationConfig, formElement)
-    formValidators[formElement.name].enableValidation()
-})
 
 profileOpenButton.addEventListener('click', openProfileInfo)
 cardOpenButton.addEventListener('click', () => {
+    formValidators[formCard.name].resetValidation()
     openPopup(popupCard)
 })
 profileCloseButton.addEventListener('click', () => {
