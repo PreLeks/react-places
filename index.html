@@ -2,105 +2,223 @@
 <html lang="ru">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="Александр Никитенко">
-    <link rel="stylesheet" href="./pages/index.css">
-    <title>Mobile Legends</title>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+  <meta
+    name="author"
+    content="Александр Никитенко"
+  >
+  <link
+    rel="stylesheet"
+    href="./pages/index.css"
+  >
+  <title>Mobile Legends</title>
 </head>
 
 <body class="page">
-    <div class="page__container">
-        <header class="header">
-            <img class="header__logo" src="./images/logo.svg" alt="Mobile Legends" />
-        </header>
-        <main>
-            <section class="profile">
-                <img class="profile__avatar" src="./images/bender.jpg" alt="Бендер Родригес" />
-                <div class="profile__info">
-                    <h1 class="profile__name">Бендер Родригес</h1>
-                    <button type="button" class="profile__editBtn profile__editBtn_popup"><img class="profile__pencil"
-                            src="./images/pencil.png" alt="Кнопка редактирования" />
-                    </button>
-                    <p class="profile__job">Сгибальщик</p>
-                </div>
-                <button type="button" class="profile__addBtn profile__addBtn_popup"><img class="profile__plus"
-                        src="./images/plus.png" alt="Кнопка добавления" />
-                </button>
-            </section>
-            <ul class="elements">
+<div class="page__container">
+  <header class="header">
+    <img
+      class="header__logo"
+      src="./images/logo.svg"
+      alt="Mobile Legends"
+    />
+  </header>
+  <main>
+    <section class="profile">
+      <img
+        class="profile__avatar"
+        src="./images/bender.jpg"
+        alt="Бендер Родригес"
+      />
+      <div class="profile__info">
+        <h1 class="profile__name">Бендер Родригес</h1>
+        <button
+          type="button"
+          class="profile__editBtn profile__editBtn_popup"
+        >
+          <img
+            class="profile__pencil"
+            src="./images/pencil.png"
+            alt="Кнопка редактирования"
+          />
+        </button>
+        <p class="profile__job">Сгибальщик</p>
+      </div>
+      <button
+        type="button"
+        class="profile__addBtn profile__addBtn_popup"
+      >
+        <img
+          class="profile__plus"
+          src="./images/plus.png"
+          alt="Кнопка добавления"
+        />
+      </button>
+    </section>
+    <ul class="elements">
 
-            </ul>
-        </main>
-        <footer class="footer">
-            <p class="footer__text">© 2027 Mobile Legends</p>
-        </footer>
+    </ul>
+  </main>
+  <footer class="footer">
+    <p class="footer__text">© 2027 Mobile Legends</p>
+  </footer>
+</div>
+
+<div class="popup popup_type_edit">
+  <form
+    class="popup__form popup__form_type_profile"
+    name="editform"
+    method="get"
+  >
+    <button
+      type="button"
+      class="popup__close"
+    >
+      <img
+        class="popup__cross"
+        src="./images/cross.png"
+        alt="Кнопка закрытия"
+      />
+    </button>
+    <h3 class="popup__title">Редактировать профиль</h3>
+    <label class="popup__field">
+      <input
+        type="text"
+        class="popup__input popup__input_username"
+        id="username"
+        name="username"
+        placeholder="Имя"
+        minlength="2"
+        maxlength="40"
+        required
+      >
+      <span class="popup__error username-error">Вы пропустили это поле.</span>
+    </label>
+    <label class="popup__field">
+      <input
+        type="text"
+        class="popup__input popup__input_userjob"
+        id="userjob"
+        name="userjob"
+        placeholder="Работа или хобби"
+        minlength="2"
+        maxlength="200"
+        required
+      >
+      <span class="popup__error userjob-error">Вы пропустили это поле.</span>
+    </label>
+    <button
+      type="submit"
+      class="popup__button"
+    >Сохранить
+    </button>
+  </form>
+</div>
+
+<div class="popup popup_type_add">
+  <form
+    class="popup__form  popup__form_type_card"
+    name="addform"
+    method="get"
+  >
+    <button
+      type="button"
+      class="popup__close"
+    >
+      <img
+        class="popup__cross"
+        src="./images/cross.png"
+        alt="Кнопка закрытия"
+      />
+    </button>
+    <h3 class="popup__title">Mobile Legends Hero</h3>
+    <label class="popup__field">
+      <input
+        type="text"
+        class="popup__input popup__input_titlecard"
+        id="titlecard"
+        name="titlecard"
+        placeholder="Имя"
+        minlength="2"
+        maxlength="30"
+        required
+      >
+      <span class="popup__error titlecard-error">Вы пропустили это поле.</span>
+    </label>
+    <label class="popup__field">
+      <input
+        type="url"
+        class="popup__input popup__input_urlcard"
+        id="urlcard"
+        name="urlcard"
+        placeholder="Ссылка на картинку"
+        required
+      >
+      <span class="popup__error urlcard-error">Вы пропустили это поле.</span>
+    </label>
+    <button
+      type="submit"
+      class="popup__button"
+    >Создать
+    </button>
+  </form>
+</div>
+
+<div class="popup popup_type_pic">
+  <figure class="popup__pic">
+    <button
+      type="button"
+      class="popup__close"
+    >
+      <img
+        class="popup__cross"
+        src="./images/cross.png"
+        alt="Кнопка закрытия"
+      />
+    </button>
+    <img
+      class="popup__image"
+      src="https://i.ytimg.com/vi/EPrE8WrN_s8/maxresdefault.jpg"
+      alt="Бендер"
+    />
+    <figcaption class="popup__image-title"></figcaption>
+  </figure>
+</div>
+
+<template class="template">
+  <li class="elements__element">
+    <button
+      type="button"
+      class="elements__trash"
+    >
+      <img
+        src="./images/trash.png"
+        alt="Корзина"
+      />
+    </button>
+    <img
+      class="elements__image"
+      src="https://i.ytimg.com/vi/EPrE8WrN_s8/maxresdefault.jpg"
+      alt="Бендеры"
+    />
+    <div class="elements__rating">
+      <h2 class="elements__name"></h2>
+      <button
+        type="button"
+        class="elements__heart"
+      ></button>
     </div>
+  </li>
+</template>
 
-    <div class="popup popup_type_edit">
-        <form class="popup__form popup__form_type_profile" name="editform" method="get">
-            <button type="button" class="popup__close"><img class="popup__cross" src="./images/cross.png"
-                    alt="Кнопка закрытия" />
-            </button>
-            <h3 class="popup__title">Редактировать профиль</h3>
-            <label class="popup__field">
-                <input type="text" class="popup__input popup__input_username" id="username" name="username"
-                    placeholder="Имя" minlength="2" maxlength="40" required>
-                <span class="popup__error username-error">Вы пропустили это поле.</span>
-            </label>
-            <label class="popup__field">
-                <input type="text" class="popup__input popup__input_userjob" id="userjob" name="userjob"
-                    placeholder="Работа или хобби" minlength="2" maxlength="200" required>
-                <span class="popup__error userjob-error">Вы пропустили это поле.</span>
-            </label>
-            <button type="submit" class="popup__button">Сохранить</button>
-        </form>
-    </div>
-
-    <div class="popup popup_type_add">
-        <form class="popup__form  popup__form_type_card" name="addform" method="get">
-            <button type="button" class="popup__close"><img class="popup__cross" src="./images/cross.png"
-                    alt="Кнопка закрытия" />
-            </button>
-            <h3 class="popup__title">Mobile Legends Hero</h3>
-            <label class="popup__field">
-                <input type="text" class="popup__input popup__input_titlecard" id="titlecard" name="titlecard"
-                    placeholder="Имя" minlength="2" maxlength="30" required>
-                <span class="popup__error titlecard-error">Вы пропустили это поле.</span>
-            </label>
-            <label class="popup__field">
-                <input type="url" class="popup__input popup__input_urlcard" id="urlcard" name="urlcard"
-                    placeholder="Ссылка на картинку" required>
-                <span class="popup__error urlcard-error">Вы пропустили это поле.</span>
-            </label>
-            <button type="submit" class="popup__button">Создать</button>
-        </form>
-    </div>
-
-    <div class="popup popup_type_pic">
-        <figure class="popup__pic">
-            <button type="button" class="popup__close"><img class="popup__cross" src="./images/cross.png"
-                    alt="Кнопка закрытия" />
-            </button>
-            <img class="popup__image" src="https://i.ytimg.com/vi/EPrE8WrN_s8/maxresdefault.jpg" alt="Бендер" />
-            <figcaption class="popup__image-title"></figcaption>
-        </figure>
-    </div>
-
-    <template class="template">
-        <li class="elements__element">
-            <button type="button" class="elements__trash">
-                <img src="./images/trash.png" alt="Корзина" />
-            </button>
-            <img class="elements__image" src="https://i.ytimg.com/vi/EPrE8WrN_s8/maxresdefault.jpg" alt="Бендеры" />
-            <div class="elements__rating">
-                <h2 class="elements__name"></h2>
-                <button type="button" class="elements__heart"></button>
-            </div>
-        </li>
-    </template>
-
-    <script type="module" src="./scripts/index.js"></script>
+<script
+  type="module"
+  src="./scripts/index.js"
+></script>
 
 </body>
 
